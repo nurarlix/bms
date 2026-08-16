@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMS Creative - Karya Nyata dari Ide Anda</title>
+    
+    <!-- BMS:APP:STYLES START -->
+    <!-- Tailwind CSS for utility-first responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome 6 for visual icon system -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom styling, scrollbar, and tooltip positioning rules -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Custom scrollbar for sidebar & workspace viewports */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+
+        /* Smooth UI sidebar transitions */
+        .sidebar-transition {
+            transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Floating Tooltip Element */
+        #bms-tooltip {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: opacity 0.15s ease-in-out;
+            opacity: 0;
+        }
+
+        /* Vertical Block Hover Effects */
+        .bms-card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .bms-card-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+    <!-- BMS:APP:STYLES END -->
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col overflow-hidden">
+
+    <!-- BMS:APP:SHELL START -->
+    <div id="app-root" class="flex h-screen w-full overflow-hidden">
+        
+        <!-- SIDEBAR CONTAINER (Collapsed rail by default) -->
+        <aside id="bms-sidebar" class="sidebar-transition w-16 hover:w-64 group flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-30 select-none flex-shrink-0 relative">
+            
+            <!-- BMS:APP:BRAND START -->
+            <!-- Anchor: FND-001 APP_BRAND -->
+            <div id="FND-001" class="h-16 flex items-center px-3.5 border-b border-slate-200 dark:border-slate-800 overflow-hidden justify-between flex-shrink-0">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="BMS.navigateTo('BMS_PAGE_HOME')">
+                    
+                    <!-- Dynamic Global Logo Container -->
+                    <div id="sidebar-logo-target">
+                        <!-- Dynamic Logo Image & Fallback Icon populated by JS -->
+                    </div>
+
+                    <div class="flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
+                        <span class="font-bold text-base tracking-tight leading-none bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent bms-meta-name-target">BMS Creative</span>
+                        <span class="text-[10px] text-slate-400 font-medium leading-tight mt-1 truncate max-w-[150px] bms-meta-tagline-target">Karya Nyata dari Ide Anda</span>
+                    </div>
+                </div>
+
+                <!-- Collapse Pin Toggle Button -->
+                <button id="sidebar-pin-btn" onclick="BMS.toggleSidebarPin()" class="hidden group-hover:flex items-center justify-center w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors" data-bms-tooltip="Kunci/Buka Sidebar">
+                    <i id="sidebar-pin-icon" class="fa-solid fa-thumbtack text-xs"></i>
+                </button>
+            </div>
+            <!-- BMS:APP:BRAND END -->
+
+            <!-- BMS:APP:NAVIGATION START -->
+            <div id="sidebar-nav-container" class="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-4">
+                <!-- Navigation Items rendered dynamically from Centralized Page Definitions -->
+            </div>
+            <!-- BMS:APP:NAVIGATION END -->
+
+            <!-- BMS:APP:VERSION START -->
+            <!-- Sidebar Footer with Centralized Dynamic Version (APP_META.version) -->
+            <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col gap-2 flex-shrink-0">
+                <div class="flex items-center justify-between text-xs text-slate-400 overflow-hidden">
+                    <div class="flex items-center gap-2 px-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+                        <span class="font-mono text-[11px] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">v<span class="bms-version-target">0.1.2</span></span>
+                    </div>
+                    <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-1.5 py-0.5 rounded font-mono group-hover:hidden">v<span class="bms-version-target">0.1.2</span></span>
+                </div>
+            </div>
+            <!-- BMS:APP:VERSION END -->
+        </aside>
+
+        <!-- MAIN WORKSPACE CONTENT AREA -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-100/60 dark:bg-slate-950">
+            
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 z-20 flex-shrink-0">
+                
+                <!-- Left Header: Mobile Toggle & Navigation Breadcrumb -->
+                <div class="flex items-center gap-3">
+                    <button onclick="BMS.toggleSidebarMobile()" class="md:hidden flex items-center justify-center p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    
+                    <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                        <span class="font-medium hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" onclick="BMS.navigateTo('BMS_PAGE_HOME')">Workspace</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                        <span id="header-active-page-title" class="font-semibold text-slate-800 dark:text-slate-100">Ringkasan</span>
+                    </div>
+                </div>
+
+                <!-- Center Header: Quick Search Bar -->
+                <div class="hidden sm:flex items-center flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                        <input type="text" id="global-search-input" onkeyup="BMS.handleGlobalSearch(event)" placeholder="Cari modul alat, prompt, atau aset..." class="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-slate-800 dark:text-slate-100 placeholder-slate-400">
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 font-mono bg-slate-200 dark:bg-slate-700 px-1 rounded">Ctrl+K</span>
+                    </div>
+                </div>
+
+                <!-- Right Header: Controls & Profile Badge -->
+                <div class="flex items-center gap-2">
+                    
+                    <!-- Quick Launch Creative Launcher -->
+                    <button onclick="BMS.navigateTo('BMS_PAGE_CREATIVE')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-medium shadow-sm shadow-blue-500/20 transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        <span class="hidden md:inline">Buat Karya Baru</span>
+                    </button>
+
+                    <!-- Theme Switcher Button -->
+                    <button onclick="BMS.toggleTheme()" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-bms-tooltip="Ubah Mode Gelap/Terang">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Developer Quick Access Button -->
+                    <button onclick="BMS.navigateTo('BMS_PAGE_DEV_ARCH')" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-bms-tooltip="Ruang Pengembang (Developer)">
+                        <i class="fa-solid fa-code text-sm"></i>
+                    </button>
+
+                    <div class="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+
+                    <!-- User Profile Badge -->
+                    <div class="flex items-center gap-2 pl-1 cursor-pointer" onclick="BMS.navigateTo('BMS_PAGE_SETTINGS')" data-bms-tooltip="Profil & Pengaturan">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-700 dark:text-slate-200 ring-2 ring-blue-500/20">
+                            BC
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- BMS:APP:PAGES START -->
+            <main id="bms-main-content" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                <!-- Pages will be rendered dynamically inside here based on active page state -->
+            </main>
+            <!-- BMS:APP:PAGES END -->
+
+            <!-- Global Footer Status Bar -->
+            <footer class="h-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between text-[11px] text-slate-400 flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>Sistem Aktif</span>
+                    </span>
+                    <span class="hidden sm:inline">|</span>
+                    <span class="hidden sm:inline"><span class="bms-meta-name-target">BMS Creative</span> Navigation Foundation</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono">
+                    <span>Versi Aset: v<span class="bms-version-target">0.1.2</span></span>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <!-- BMS:APP:SHELL END -->
+
+    <!-- FLOATING TOOLTIP DOM ELEMENT -->
+    <div id="bms-tooltip" class="px-2.5 py-1 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium rounded shadow-xl pointer-events-none border border-slate-700 dark:border-slate-300">
+        <span id="bms-tooltip-text">Tooltip</span>
+    </div>
+
+    <!-- BMS:APP:META START -->
+    <!-- Anchor: FND-005 APP_META -->
+    <script>
+        // Centralized Application Metadata Object
+        var APP_META = {
+            name: "BMS Creative",
+            tagline: "Karya Nyata dari Ide Anda",
+            version: "0.3.1",
+            logoSrc: "https://gist.github.com/user-attachments/assets/aac058ff-8e74-48e9-bb01-11ea11c298b3"
+        };
+    </script>
+    <!-- BMS:APP:META END -->
+
+    <!-- BMS:APP:STATE START -->
+    <script>
+        // Minimal Central Runtime State Object
+        var BMS_STATE = {
+            currentPage: 'BMS_PAGE_HOME',
+            theme: 'dark',
+            isSidebarPinned: false,
+            searchQuery: ''
+        };
+    </script>
+    <!-- BMS:APP:STATE END -->
+
+    <!-- BMS:USER:CONFIG START -->
+    <script>
+        // Centralized User Configuration Object (Target: BMS_USER_CONFIG)
+        var BMS_USER_CONFIG = {
+            geminiApiKey: '',
+            useUserGeminiApi: false
+        };
+    </script>
+    <!-- BMS:USER:CONFIG END -->
+
+    <!-- BMS:AI:SERVICE START -->
+    <script>
+        // Centralized AI Provider Resolver Engine & Service Interface (Target: BMS:AI:SERVICE)
+        var BMS_AI_SERVICE = {
+            lastWarning: null,
+
+            // Evaluates active provider dynamically based on BMS_USER_CONFIG state
+            getProvider: function() {
+                if (BMS_USER_CONFIG && BMS_USER_CONFIG.geminiApiKey && BMS_USER_CONFIG.geminiApiKey.trim().length > 0 && BMS_USER_CONFIG.useUserGeminiApi) {
+                    return "USER_GEMINI_API";
+                }
+                return "CANVAS_GEMINI";
+            },
+            
+            // Returns provider metadata object for UI & Developer inspection
+            getProviderInfo: function() {
+                var provider = this.getProvider();
+                if (provider === "USER_GEMINI_API") {
+                    return {
+                        id: "USER_GEMINI_API",
+                        name: "Gemini API Key (Pengguna)",
+                        description: "Memakai API Key pribadi pengguna dari BMS_USER_CONFIG",
+                        isCustomKey: true
+                    };
+                }
+                return {
+                    id: "CANVAS_GEMINI",
+                    name: "Canvas Gemini (Default)",
+                    description: "Memakai kapabilitas AI bawaan environment Canvas app",
+                    isCustomKey: false
+                };
+            },
+
+            // Centralized helper to disable user key on failure & trigger fallback warning
+            disableUserKeyAndFallback: function(errMsg) {
+                if (BMS_USER_CONFIG) {
+                    BMS_USER_CONFIG.geminiApiKey = '';
+                    BMS_USER_CONFIG.useUserGeminiApi = false;
+                }
+                var warning = "Gemini API Key dinonaktifkan setelah terjadi error. BMS beralih ke Gemini bawaan.";
+                this.lastWarning = warning;
+                if (typeof BMS !== 'undefined' && typeof BMS.updateServiceRegistryStatus === 'function') {
+                    BMS.updateServiceRegistryStatus();
+                }
+                return warning;
+            },
+
+            // Centralized service entry point for text generation features
+            generateText: function(request) {
+                var self = this;
+                var provider = self.getProvider();
+                var reqObj = (typeof request === 'string') ? { prompt: request } : (request || {});
+                
+                var normalizedReq = {
+                    prompt: reqObj.prompt || reqObj.text || "Halo Gemini, berikan respons singkat untuk pengujian.",
+                    systemInstruction: reqObj.systemInstruction || "",
+                    model: reqObj.model || "gemini-3.5-flash",
+                    responseFormat: reqObj.responseFormat || "text"
+                };
+
+                var executeCanvasFallback = function(warningMsg) {
+                    var apiKey = "";
+                    var apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+                    var payload = {
+                        contents: [{ parts: [{ text: normalizedReq.prompt }] }]
+                    };
+                    if (normalizedReq.systemInstruction) {
+                        payload.systemInstruction = { parts: [{ text: normalizedReq.systemInstruction }] };
+                    }
+
+                    return fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    })
+                    .then(function(res) {
+                        if (!res.ok) throw new Error("HTTP Canvas Error " + res.status);
+                        return res.json();
+                    })
+                    .then(function(result) {
+                        var candidate = result.candidates && result.candidates[0];
+                        var text = (candidate && candidate.content && candidate.content.parts && candidate.content.parts[0]) ? candidate.content.parts[0].text : "";
+                        if (!text) throw new Error("Respons teks Canvas Gemini kosong");
+                        var formattedText = text.indexOf("BMS Creative AI : ") === 0 ? text : ("BMS Creative AI : " + text);
+                        return {
+                            status: "success",
+                            provider: "CANVAS_GEMINI",
+                            providerLabel: "BMS Creative AI",
+                            type: "text",
+                            request: normalizedReq,
+                            content: formattedText,
+                            warning: warningMsg || null,
+                            timestamp: new Date().toISOString()
+                        };
+                    })
+                    .catch(function(err) {
+                        return {
+                            status: "error",
+                            provider: "CANVAS_GEMINI",
+                            providerLabel: "BMS Creative AI",
+                            type: "text",
+                            request: normalizedReq,
+                            error: err.message || "Gagal memproses dengan Canvas Gemini",
+                            warning: warningMsg || null,
+                            timestamp: new Date().toISOString()
+                        };
+                    });
+                };
+
+                if (provider === "USER_GEMINI_API") {
+                    var apiKey = BMS_USER_CONFIG.geminiApiKey.trim();
+                    var apiUrl = "https://generativelanguage.googleapis.com/v1beta/interactions";
+                    
+                    var payload = {
+                        model: normalizedReq.model,
+                        input: normalizedReq.prompt
+                    };
+                    if (normalizedReq.systemInstruction) {
+                        payload.system_instruction = normalizedReq.systemInstruction;
+                    }
+                    if (normalizedReq.responseFormat === 'json') {
+                        payload.response_format = { type: 'json' };
+                    }
+
+                    return fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-goog-api-key': apiKey
+                        },
+                        body: JSON.stringify(payload)
+                    })
+                    .then(function(res) {
+                        if (!res.ok) {
+                            return res.json().then(function(errData) {
+                                var msg = (errData && errData.error && errData.error.message) ? errData.error.message : ("HTTP Error " + res.status);
+                                throw new Error(msg);
+                            });
+                        }
+                        return res.json();
+                    })
+                    .then(function(result) {
+                        var text = "";
+                        if (result.output_text) {
+                            text = result.output_text;
+                        } else if (result.outputs && result.outputs.length > 0) {
+                            for (var o = 0; o < result.outputs.length; o++) {
+                                if (result.outputs[o].text) {
+                                    text = result.outputs[o].text;
+                                    break;
+                                }
+                            }
+                        } else if (result.steps && result.steps.length > 0) {
+                            for (var s = 0; s < result.steps.length; s++) {
+                                var step = result.steps[s];
+                                if (step.type === 'model_output' && step.content) {
+                                    for (var c = 0; c < step.content.length; c++) {
+                                        if (step.content[c].text) {
+                                            text = step.content[c].text;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (result.candidates && result.candidates[0]) {
+                            var candidate = result.candidates[0];
+                            text = (candidate.content && candidate.content.parts && candidate.content.parts[0]) ? candidate.content.parts[0].text : "";
+                        }
+
+                        if (!text) {
+                            throw new Error("Respons teks kosong dari Gemini API");
+                        }
+
+                        return {
+                            status: "success",
+                            provider: provider,
+                            providerLabel: "Gemini API Key (Pengguna)",
+                            type: "text",
+                            request: normalizedReq,
+                            content: text,
+                            rawResponse: result,
+                            timestamp: new Date().toISOString()
+                        };
+                    })
+                    .catch(function(err) {
+                        var warningMsg = self.disableUserKeyAndFallback(err.message);
+                        return executeCanvasFallback(warningMsg);
+                    });
+                }
+
+                return executeCanvasFallback(null);
+            },
+
+            // Centralized service entry point for image generation features
+            generateImage: function(request) {
+                var self = this;
+                var provider = self.getProvider();
+                var reqObj = (typeof request === 'string') ? { prompt: request } : (request || {});
+                
+                var normalizedReq = {
+                    prompt: reqObj.prompt || reqObj.text || "Sample Visual",
+                    model: reqObj.model || "gemini-3.1-flash-image",
+                    aspectRatio: reqObj.aspectRatio || "1:1"
+                };
+
+                var executeCanvasFallback = function(warningMsg) {
+                    var apiKey = "";
+                    var apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image-preview:generateContent?key=" + apiKey;
+                    var payload = {
+                        contents: [{
+                            role: 'user',
+                            parts: [{ text: normalizedReq.prompt }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ['IMAGE'],
+                            imageConfig: { aspectRatio: normalizedReq.aspectRatio }
+                        }
+                    };
+
+                    return fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    })
+                    .then(function(res) {
+                        if (!res.ok) throw new Error("HTTP Canvas Image Error " + res.status);
+                        return res.json();
+                    })
+                    .then(function(result) {
+                        var part = result && result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts.find(function(p) { return p.inlineData; });
+                        if (!part || !part.inlineData || !part.inlineData.data) {
+                            throw new Error("Respons gambar Canvas Gemini tidak ditemukan");
+                        }
+                        var finalUrl = "data:" + (part.inlineData.mimeType || "image/png") + ";base64," + part.inlineData.data;
+                        return {
+                            status: "success",
+                            provider: "CANVAS_GEMINI",
+                            providerLabel: "BMS Creative AI",
+                            type: "image",
+                            request: normalizedReq,
+                            imageUrl: finalUrl,
+                            warning: warningMsg || null,
+                            timestamp: new Date().toISOString()
+                        };
+                    })
+                    .catch(function(err) {
+                        return {
+                            status: "error",
+                            provider: "CANVAS_GEMINI",
+                            providerLabel: "BMS Creative AI",
+                            type: "image",
+                            request: normalizedReq,
+                            error: err.message || "Gagal membuat gambar dengan Canvas Gemini",
+                            warning: warningMsg || null,
+                            timestamp: new Date().toISOString()
+                        };
+                    });
+                };
+
+                if (provider === "USER_GEMINI_API") {
+                    var apiKey = BMS_USER_CONFIG.geminiApiKey.trim();
+                    var apiUrl = "https://generativelanguage.googleapis.com/v1beta/interactions";
+                    
+                    var payload = {
+                        model: normalizedReq.model,
+                        input: normalizedReq.prompt,
+                        response_format: {
+                            type: 'image',
+                            mime_type: 'image/png',
+                            aspect_ratio: normalizedReq.aspectRatio
+                        }
+                    };
+
+                    return fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-goog-api-key': apiKey
+                        },
+                        body: JSON.stringify(payload)
+                    })
+                    .then(function(res) {
+                        if (!res.ok) {
+                            return res.json().then(function(errData) {
+                                var msg = (errData && errData.error && errData.error.message) ? errData.error.message : ("HTTP Error " + res.status);
+                                throw new Error(msg);
+                            });
+                        }
+                        return res.json();
+                    })
+                    .then(function(result) {
+                        var b64Data = "";
+                        var mimeType = "image/png";
+                        
+                        if (result.output_image) {
+                            b64Data = result.output_image.data || result.output_image.bytes || result.output_image;
+                            if (result.output_image.mime_type || result.output_image.mimeType) {
+                                mimeType = result.output_image.mime_type || result.output_image.mimeType;
+                            }
+                        } else if (result.outputs && result.outputs.length > 0) {
+                            for (var o = 0; o < result.outputs.length; o++) {
+                                var out = result.outputs[o];
+                                if (out.image || out.data || out.bytes || (out.inline_data && out.inline_data.data)) {
+                                    b64Data = out.data || out.bytes || out.image || (out.inline_data && out.inline_data.data);
+                                    if (out.mime_type || out.mimeType) mimeType = out.mime_type || out.mimeType;
+                                    break;
+                                }
+                            }
+                        } else if (result.steps && result.steps.length > 0) {
+                            for (var s = 0; s < result.steps.length; s++) {
+                                var step = result.steps[s];
+                                if (step.content) {
+                                    for (var c = 0; c < step.content.length; c++) {
+                                        var item = step.content[c];
+                                        if (item.image || item.inline_data || item.inlineData) {
+                                            var imgObj = item.image || item.inline_data || item.inlineData;
+                                            b64Data = (typeof imgObj === 'string') ? imgObj : (imgObj.data || imgObj.bytes || imgObj.image || "");
+                                            if (imgObj.mime_type || imgObj.mimeType) mimeType = imgObj.mime_type || imgObj.mimeType;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (result.candidates && result.candidates[0]) {
+                            var parts = result.candidates[0].content && result.candidates[0].content.parts;
+                            if (parts) {
+                                for (var p = 0; p < parts.length; p++) {
+                                    var part = parts[p];
+                                    var inline = part.inlineData || part.inline_data;
+                                    if (inline) {
+                                        b64Data = inline.data || inline.bytes || "";
+                                        if (inline.mimeType || inline.mime_type) mimeType = inline.mimeType || inline.mime_type;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (!b64Data) {
+                            throw new Error("Respons gambar kosong dari Gemini API");
+                        }
+
+                        var finalUrl = "data:" + mimeType + ";base64," + b64Data;
+
+                        return {
+                            status: "success",
+                            provider: provider,
+                            providerLabel: "Gemini API Key (Pengguna)",
+                            type: "image",
+                            request: normalizedReq,
+                            imageUrl: finalUrl,
+                            rawResponse: result,
+                            timestamp: new Date().toISOString()
+                        };
+                    })
+                    .catch(function(err) {
+                        var warningMsg = self.disableUserKeyAndFallback(err.message);
+                        return executeCanvasFallback(warningMsg);
+                    });
+                }
+
+                return executeCanvasFallback(null);
+            }
+        };
+    </script>
+    <!-- BMS:AI:SERVICE END -->
+
+    <!-- BMS:APP:SCRIPT START -->
+    <script>
+        // Centralized Page & Category Definition Structure
+        var BMS_PAGE_REGISTRY = [
+            {
+                group: 'BERANDA',
+                items: [
+                    { id: 'BMS_PAGE_HOME', title: 'Ringkasan', icon: 'fa-solid fa-chart-pie', desc: 'Pusat kendali dan gambaran umum aktivitas kreativitas Anda.' },
+                    { id: 'BMS_PAGE_QUICK_START', title: 'Mulai Cepat', icon: 'fa-solid fa-bolt', desc: 'Panduan langkah cepat pembuatan aset dalam hitungan menit.' }
+                ]
+            },
+            {
+                group: 'KREATOR & PEMASARAN',
+                items: [
+                    { id: 'BMS_PAGE_CREATIVE', title: 'Creative', icon: 'fa-solid fa-wand-magic-sparkles', desc: 'Pusat wizard intuitif bagi pengguna yang bingung mulai dari mana.' },
+                    { id: 'BMS_PAGE_AFFILIATE', title: 'Affiliate Creative', icon: 'fa-solid fa-shop', desc: 'Pembuat skrip dan visual promosi khusus affiliate pemasar.' },
+                    { id: 'BMS_PAGE_SOCIAL_CONTENT', title: 'Konten Sosial', icon: 'fa-solid fa-hashtag', desc: 'Generator ide dan draf unggahan untuk Instagram, TikTok, & YouTube.' },
+                    { id: 'BMS_PAGE_ADS_UGC', title: 'Iklan & UGC', icon: 'fa-solid fa-rectangle-ad', desc: 'Formulasi hook, script iklan, dan brief visual User-Generated Content.' }
+                ]
+            },
+            {
+                group: 'VISUAL & ASET',
+                items: [
+                    { id: 'BMS_PAGE_PRODUCT_VISUAL', title: 'Product Visual', icon: 'fa-solid fa-box-open', desc: 'Generator render produk 3D dan foto komersial profesional.' },
+                    { id: 'BMS_PAGE_CHARACTER', title: 'Character & Style', icon: 'fa-solid fa-user-gear', desc: 'Konsistensi maskot, karakter merek, dan penataan gaya visual.' },
+                    { id: 'BMS_PAGE_ASSETS', title: 'Pustaka Aset', icon: 'fa-solid fa-folder-open', desc: 'Penyimpanan terpusat untuk logo, background, dan elemen visual.' },
+                    { id: 'BMS_PAGE_BRAND_KIT', title: 'Brand Kit', icon: 'fa-solid fa-palette', desc: 'Manajemen palet warna, tipografi, dan panduan identitas merek.' }
+                ]
+            },
+            {
+                group: 'VIDEO & ANIMASI',
+                items: [
+                    { id: 'BMS_PAGE_STORYBOARD', title: 'Storyboard Studio', icon: 'fa-solid fa-film', desc: 'Penyusun adegan visual dan skenario video aksi demi adegan.' },
+                    { id: 'BMS_PAGE_ANIMATION', title: 'Animation Creative', icon: 'fa-solid fa-clapperboard', desc: 'Generator motion graphics dan petunjuk alur animasi.' },
+                    { id: 'BMS_PAGE_SCENE_PROMPT', title: 'Scene Prompt', icon: 'fa-solid fa-video', desc: 'Peracik deskripsi visual cinematic untuk engine generator video.' },
+                    { id: 'BMS_PAGE_VIDEO_PROD', title: 'Produksi Video', icon: 'fa-solid fa-display', desc: 'Workflow penyelarasan voiceover, teks adegan, dan ekspor.' }
+                ]
+            },
+            {
+                group: 'PRODUK DIGITAL',
+                items: [
+                    { id: 'BMS_PAGE_DIGITAL_PRODUCT', title: 'Digital Product Builder', icon: 'fa-solid fa-cube', desc: 'Arsitek pembuatan e-book, mini-course, dan template jualan.' },
+                    { id: 'BMS_PAGE_WORKSHEETS', title: 'Worksheet & Printable', icon: 'fa-solid fa-file-invoice', desc: 'Generator lembar kerja siap cetak dan organizer produktivitas.' }
+                ]
+            },
+            {
+                group: 'PENDIDIKAN',
+                items: [
+                    { id: 'BMS_PAGE_LESSON_PLAN', title: 'Perencana Pembelajaran', icon: 'fa-solid fa-book-bookmark', desc: 'Penyusun RPP dan modul ajar kurikulum pendidikan.' },
+                    { id: 'BMS_PAGE_LKPD', title: 'LKPD & Asesmen', icon: 'fa-solid fa-clipboard-question', desc: 'Lembar Kerja Peserta Didik dan instrumen penilaian otomatis.' },
+                    { id: 'BMS_PAGE_EDU_DIGITAL', title: 'Produk Digital Pendidikan', icon: 'fa-solid fa-graduation-cap', desc: 'Materi edukasi interaktif dan modul cetak mengajar.' }
+                ]
+            },
+            {
+                group: 'PROMPT & AI',
+                items: [
+                    { id: 'BMS_PAGE_PROMPT_LAB', title: 'Prompt Lab', icon: 'fa-solid fa-flask', desc: 'Laboratorium eksperimen dan optimalisasi prompt AI.' },
+                    { id: 'BMS_PAGE_SCRIPT_COPY', title: 'Script & Copy', icon: 'fa-solid fa-pen-nib', desc: 'Penulis naskah persuasif, penawaran harga, dan landing page.' },
+                    { id: 'BMS_PAGE_PROMPT_TRANSLATOR', title: 'Prompt Translator', icon: 'fa-solid fa-language', desc: 'Penerjemah konseptual bahasa Indonesia ke prompt AI global.' }
+                ]
+            },
+            {
+                group: 'WORKSPACE',
+                items: [
+                    { id: 'BMS_PAGE_PROJECTS', title: 'Proyek', icon: 'fa-solid fa-briefcase', desc: 'Daftar dan manajemen ruang kerja proyek yang sedang berjalan.' },
+                    { id: 'BMS_PAGE_TEMPLATES', title: 'Template', icon: 'fa-solid fa-layer-group', desc: 'Kumpulan riset template terbaik yang siap digunakan ulang.' },
+                    { id: 'BMS_PAGE_VERSION_HISTORY', title: 'Riwayat Versi', icon: 'fa-solid fa-clock-rotate-left', desc: 'Catatan jejak perubahan draf dan titik pemulihan aset.' }
+                ]
+            },
+            {
+                group: 'SYSTEM',
+                items: [
+                    { id: 'BMS_PAGE_SETTINGS', title: 'Pengaturan', icon: 'fa-solid fa-gear', desc: 'Konfigurasi preferensi aplikasi, akun, dan integrasi.' },
+                    { id: 'BMS_PAGE_HELP', title: 'Bantuan', icon: 'fa-solid fa-circle-question', desc: 'Pusat bantuan, dokumentasi penggunaan, dan dukungan.' }
+                ]
+            },
+            {
+                group: 'DEVELOPER',
+                isDeveloper: true,
+                items: [
+                    { id: 'BMS_PAGE_DEV_ARCH', title: 'Architecture', icon: 'fa-solid fa-sitemap', desc: 'Struktur arsitektur foundation aplikasi dan boundary data.' },
+                    { id: 'BMS_PAGE_DEV_PAGES', title: 'Page Registry', icon: 'fa-solid fa-list-check', desc: 'Daftar terdaftar seluruh rute dan semantic ID aplikasi.' },
+                    { id: 'BMS_PAGE_DEV_MODULES', title: 'Module Registry', icon: 'fa-solid fa-cubes-stacked', desc: 'Manajemen status modul aplikasi yang siap dikembangkan.' },
+                    { id: 'BMS_PAGE_DEV_COMPONENTS', title: 'Component Lab', icon: 'fa-solid fa-microscope', desc: 'Galeri sampel komponen UI dan elemen kontrol Canvas.' },
+                    { id: 'BMS_PAGE_DEV_SERVICES', title: 'Service Registry', icon: 'fa-solid fa-network-wired', desc: 'Pusat layanan integrasi API, storage, dan backend kelak.' },
+                    { id: 'BMS_PAGE_DEV_TEST', title: 'Test Lab', icon: 'fa-solid fa-vial', desc: 'Pengujian integrasi komponen dan validasi data UI.' },
+                    { id: 'BMS_PAGE_DEV_VERSION', title: 'Version', icon: 'fa-solid fa-code-branch', desc: 'Informasi rilis dynamic version aplikasi.' }
+                ]
+            }
+        ];
+
+        // Core BMS Application Controller
+        var BMS = {
+            init: function() {
+                this.renderGlobalBrand();
+                this.renderVersionDisplay();
+                this.renderSidebarNavigation();
+                this.setupTooltipEngine();
+                this.navigateTo(BMS_STATE.currentPage);
+                this.applyTheme(BMS_STATE.theme);
+            },
+
+            // FND-001 APP_BRAND Logo Renderer Helper
+            renderLogoHtml: function(sizeClass, roundedClass) {
+                sizeClass = sizeClass || "w-9 h-9";
+                roundedClass = roundedClass || "rounded-xl";
+                
+                var html = '<div class="' + sizeClass + ' ' + roundedClass + ' bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-500/20 overflow-hidden relative group/logo">';
+                html += '  <img src="' + APP_META.logoSrc + '" alt="' + APP_META.name + '" class="w-full h-full object-cover relative z-10" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">';
+                html += '  <div class="hidden absolute inset-0 flex items-center justify-center text-white font-bold text-sm bg-gradient-to-tr from-blue-600 to-purple-600 z-0">';
+                html += '    <i class="fa-solid fa-cube"></i>';
+                html += '  </div>';
+                html += '</div>';
+                return html;
+            },
+
+            // Render Global Brand across target points
+            renderGlobalBrand: function() {
+                var logoTarget = document.getElementById('sidebar-logo-target');
+                if (logoTarget) {
+                    logoTarget.innerHTML = this.renderLogoHtml('w-9 h-9', 'rounded-xl');
+                }
+
+                // Update text targets
+                var nameTargets = document.querySelectorAll('.bms-meta-name-target');
+                for (var n = 0; n < nameTargets.length; n++) {
+                    nameTargets[n].innerText = APP_META.name;
+                }
+
+                var taglineTargets = document.querySelectorAll('.bms-meta-tagline-target');
+                for (var t = 0; t < taglineTargets.length; t++) {
+                    taglineTargets[t].innerText = APP_META.tagline;
+                }
+            },
+
+            // Dynamic Version Renderer consuming APP_META.version
+            renderVersionDisplay: function() {
+                var targets = document.querySelectorAll('.bms-version-target');
+                for (var i = 0; i < targets.length; i++) {
+                    targets[i].innerText = APP_META.version;
+                }
+            },
+
+            renderSidebarNavigation: function() {
+                var container = document.getElementById('sidebar-nav-container');
+                if (!container) return;
+
+                var html = '';
+                for (var g = 0; g < BMS_PAGE_REGISTRY.length; g++) {
+                    var group = BMS_PAGE_REGISTRY[g];
+                    
+                    // Group Header Label
+                    var isDevGroup = group.isDeveloper ? 'text-amber-500 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500';
+                    html += '<div class="pt-2 pb-1 uppercase tracking-wider text-[10px] font-bold px-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap ' + isDevGroup + '">';
+                    html += group.group;
+                    html += '</div>';
+
+                    // Group Items
+                    for (var i = 0; i < group.items.length; i++) {
+                        var item = group.items[i];
+                        var isActive = (BMS_STATE.currentPage === item.id);
+                        
+                        var activeClasses = isActive 
+                            ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold border-r-2 border-blue-600' 
+                            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100';
+
+                        html += '<button onclick="BMS.navigateTo(\'' + item.id + '\')" ';
+                        html += 'class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs transition-colors relative group/item ' + activeClasses + '" ';
+                        html += 'data-bms-tooltip="' + item.title + ': ' + item.desc + '">';
+                        
+                        html += '<i class="' + item.icon + ' text-sm w-5 text-center flex-shrink-0"></i>';
+                        html += '<span class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden text-ellipsis">' + item.title + '</span>';
+                        
+                        if (group.isDeveloper) {
+                            html += '<span class="ml-auto text-[9px] font-mono px-1 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity">DEV</span>';
+                        }
+                        
+                        html += '</button>';
+                    }
+                }
+
+                container.innerHTML = html;
+            },
+
+            navigateTo: function(pageId) {
+                BMS_STATE.currentPage = pageId;
+                
+                // Re-render sidebar active highlight
+                this.renderSidebarNavigation();
+                
+                // Find Page Info
+                var pageInfo = this.findPageInfo(pageId);
+                var mainContainer = document.getElementById('bms-main-content');
+                var titleTarget = document.getElementById('header-active-page-title');
+
+                if (titleTarget && pageInfo) {
+                    titleTarget.innerText = pageInfo.title;
+                }
+
+                if (!mainContainer) return;
+
+                // Render page content based on category/type
+                if (pageId === 'BMS_PAGE_HOME') {
+                    mainContainer.innerHTML = this.renderHomePageContent();
+                } else if (pageId === 'BMS_PAGE_CREATIVE') {
+                    mainContainer.innerHTML = this.renderCreativeWizardPage();
+                } else if (pageId === 'BMS_PAGE_SETTINGS') {
+                    mainContainer.innerHTML = this.renderSettingsPage();
+                } else if (pageInfo && pageInfo.isDeveloper) {
+                    mainContainer.innerHTML = this.renderDeveloperPagePanel(pageInfo);
+                } else if (pageInfo) {
+                    mainContainer.innerHTML = this.renderPlaceholderPage(pageInfo);
+                } else {
+                    mainContainer.innerHTML = '<div class="p-8 text-center text-slate-400">Halaman tidak ditemukan.</div>';
+                }
+
+                // Scroll view back to top
+                mainContainer.scrollTop = 0;
+            },
+
+            findPageInfo: function(pageId) {
+                for (var g = 0; g < BMS_PAGE_REGISTRY.length; g++) {
+                    var group = BMS_PAGE_REGISTRY[g];
+                    for (var i = 0; i < group.items.length; i++) {
+                        if (group.items[i].id === pageId) {
+                            var itemObj = group.items[i];
+                            itemObj.groupName = group.group;
+                            itemObj.isDeveloper = !!group.isDeveloper;
+                            return itemObj;
+                        }
+                    }
+                }
+                return null;
+            },
+
+            renderHomePageContent: function() {
+                var html = '';
+                
+                // Hero Banner Block
+                html += '<div id="BMS_PAGE_HOME" class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl shadow-blue-500/10 relative overflow-hidden">';
+                html += '  <div class="relative z-10 max-w-2xl space-y-3">';
+                html += '    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-medium border border-white/20">';
+                html += '      <i class="fa-solid fa-sparkles text-amber-300"></i> <span class="bms-meta-name-target">' + APP_META.name + '</span> Workspace v<span class="bms-version-target">' + APP_META.version + '</span>';
+                html += '    </div>';
+                html += '    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">' + APP_META.tagline + '</h1>';
+                html += '    <p class="text-sm text-blue-100 leading-relaxed">Selamat datang di fondasi navigasi terpusat ' + APP_META.name + '. Mulai buat konten pemasaran, aset visual, hingga kurikulum edukasi melalui alur kerja terstruktur yang terintegrasi.</p>';
+                html += '    <div class="pt-2 flex flex-wrap gap-3">';
+                html += '      <button onclick="BMS.navigateTo(\'BMS_PAGE_CREATIVE\')" class="px-4 py-2 bg-white text-blue-600 hover:bg-blue-50 text-xs font-bold rounded-xl shadow-md transition-all flex items-center gap-2">';
+                html += '        <i class="fa-solid fa-wand-magic-sparkles"></i> Mulai: Bingung Mulai Dari Mana';
+                html += '      </button>';
+                html += '      <button onclick="BMS.navigateTo(\'BMS_PAGE_QUICK_START\')" class="px-4 py-2 bg-blue-700/50 hover:bg-blue-700/70 border border-white/20 text-white text-xs font-semibold rounded-xl transition-all flex items-center gap-2">';
+                html += '        <i class="fa-solid fa-bolt"></i> Panduan Mulai Cepat';
+                html += '      </button>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '  <i class="fa-solid fa-cubes absolute -right-6 -bottom-6 text-9xl text-white/5 pointer-events-none"></i>';
+                html += '</div>';
+
+                // Stacked Vertical Blocks (UI Requirement: stacked vertical blocks rather than dense side-by-side cards)
+                
+                // Block 1: Quick Launch Categories Stack
+                html += '<div class="space-y-3">';
+                html += '  <div class="flex items-center justify-between">';
+                html += '    <h2 class="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-rocket text-blue-500"></i> Modul Utama ' + APP_META.name + '</h2>';
+                html += '    <span class="text-xs text-slate-400 font-mono">Pondasi v<span class="bms-version-target">' + APP_META.version + '</span></span>';
+                html += '  </div>';
+                
+                // Modul Items Row Stack
+                var highlightTools = [
+                    { id: 'BMS_PAGE_CREATIVE', tag: 'Kreator', title: 'Creative Wizard Engine', desc: 'Panduan otomatis pembuatan karya bagi yang bingung melangkah.', icon: 'fa-wand-magic-sparkles', color: 'from-blue-500 to-indigo-500' },
+                    { id: 'BMS_PAGE_AFFILIATE', tag: 'Pemasaran', title: 'Affiliate & Social Copy', desc: 'Generator skrip promosi penjualan cepat untuk affiliate creator.', icon: 'fa-shop', color: 'from-emerald-500 to-teal-500' },
+                    { id: 'BMS_PAGE_PRODUCT_VISUAL', tag: 'Visual', title: 'Product Visual Studio', desc: 'Konseptor render produk studio komersial dan foto katalog.', icon: 'fa-box-open', color: 'from-purple-500 to-pink-500' },
+                    { id: 'BMS_PAGE_STORYBOARD', tag: 'Video', title: 'Storyboard & Motion', desc: 'Perancang adegan visual dan alur produksi video kreatif.', icon: 'fa-film', color: 'from-amber-500 to-orange-500' }
+                ];
+
+                for (var ht = 0; ht < highlightTools.length; ht++) {
+                    var tool = highlightTools[ht];
+                    html += '<div onclick="BMS.navigateTo(\'' + tool.id + '\')" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 bms-card-hover cursor-pointer flex items-center justify-between gap-4">';
+                    html += '  <div class="flex items-center gap-4 min-w-0">';
+                    html += '    <div class="w-12 h-12 rounded-xl bg-gradient-to-br ' + tool.color + ' text-white flex items-center justify-center flex-shrink-0 text-xl shadow-md">';
+                    html += '      <i class="fa-solid ' + tool.icon + '"></i>';
+                    html += '    </div>';
+                    html += '    <div class="min-w-0">';
+                    html += '      <div class="flex items-center gap-2">';
+                    html += '        <span class="text-xs font-bold text-slate-900 dark:text-slate-100">' + tool.title + '</span>';
+                    html += '        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500">' + tool.tag + '</span>';
+                    html += '      </div>';
+                    html += '      <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">' + tool.desc + '</p>';
+                    html += '    </div>';
+                    html += '  </div>';
+                    html += '  <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 flex-shrink-0">';
+                    html += '    <span>Buka Alat</span>';
+                    html += '    <i class="fa-solid fa-arrow-right text-xs"></i>';
+                    html += '  </div>';
+                    html += '</div>';
+                }
+                html += '</div>';
+
+                // Block 2: System Status & Foundation Architecture Stack
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">';
+                html += '  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">';
+                html += '    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-list-check text-indigo-500"></i> Status Foundation v<span class="bms-version-target">' + APP_META.version + '</span></h3>';
+                html += '    <span class="text-xs font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded">Shell Ready</span>';
+                html += '  </div>';
+                
+                html += '  <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300">';
+                html += '    <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">';
+                html += '      <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>';
+                html += '      <div>';
+                html += '        <div class="font-semibold text-slate-800 dark:text-slate-100">Centralized APP_META & Brand Engine</div>';
+                html += '        <div class="text-slate-500 dark:text-slate-400">Seluruh komponen menggunakan sumber data tunggal untuk identitas merek, tagline, dan versi dinamis.</div>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '    <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">';
+                html += '      <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>';
+                html += '      <div>';
+                html += '        <div class="font-semibold text-slate-800 dark:text-slate-100">Navigasi Terpusat (Semantic Target IDs)</div>';
+                html += '        <div class="text-slate-500 dark:text-slate-400">Seluruh 27+ rute modul telah terdaftar secara konsisten dengan anchor ID yang stabil untuk Gemini Canvas.</div>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '    <div class="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">';
+                html += '      <i class="fa-solid fa-clock text-amber-500 mt-0.5"></i>';
+                html += '      <div>';
+                html += '        <div class="font-semibold text-slate-800 dark:text-slate-100">Integrasi Workflow AI Masa Depan</div>';
+                html += '        <div class="text-slate-500 dark:text-slate-400">Pengembangan tahap berikutnya akan menyuntikkan generator prompt, media, dan modul interaktif secara bertahap.</div>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
+
+                return html;
+            },
+
+            renderCreativeWizardPage: function() {
+                var html = '';
+                
+                html += '<div id="BMS_PAGE_CREATIVE" class="space-y-6 max-w-4xl">';
+                
+                // Emphasized Wizard Banner for Users who don't know where to start
+                html += '<div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 border border-indigo-500/30 rounded-2xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">';
+                html += '  <div class="max-w-2xl space-y-4 relative z-10">';
+                html += '    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">';
+                html += '      <i class="fa-solid fa-compass text-amber-400"></i> Panduan Langkah Otomatis';
+                html += '    </span>';
+                html += '    <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Bingung Mulai dari Mana?</h1>';
+                html += '    <p class="text-sm text-slate-300 leading-relaxed">Jangan khawatir jika Anda belum memiliki konsep matang. Asisten Creative Wizard ' + APP_META.name + ' akan menuntun Anda memilih tujuan ide, meracik prompt, hingga menghasilkan ide karya nyata dalam 3 langkah sederhana.</p>';
+                html += '  </div>';
+                html += '  <i class="fa-solid fa-wand-magic-sparkles absolute -right-4 -bottom-4 text-9xl text-indigo-500/10 pointer-events-none"></i>';
+                html += '</div>';
+
+                // Interactive Guided Wizard Preview Step Cards (Stacked Vertical Blocks)
+                html += '<div class="space-y-4">';
+                html += '  <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Alur Kerja Asisten Creative (Pratinjau)</h3>';
+
+                // Step 1
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start gap-4">';
+                html += '  <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center flex-shrink-0 text-base">1</div>';
+                html += '  <div class="space-y-1 flex-1">';
+                html += '    <div class="flex items-center justify-between">';
+                html += '      <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Tentukan Target Karya Anda</h4>';
+                html += '      <span class="text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded">Langkah Awal</span>';
+                html += '    </div>';
+                html += '    <p class="text-xs text-slate-500 dark:text-slate-400">Pilih apakah Anda ingin membuat konten affiliate, visual produk e-commerce, bahan ajar sekolah, atau naskah promosi sosial.</p>';
+                html += '    <div class="pt-2 flex flex-wrap gap-2">';
+                html += '      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30">Promosi Affiliate</span>';
+                html += '      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30">Katalog Produk 3D</span>';
+                html += '      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30">Modul Edukasi</span>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
+
+                // Step 2
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start gap-4 opacity-90">';
+                html += '  <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 font-bold flex items-center justify-center flex-shrink-0 text-base">2</div>';
+                html += '  <div class="space-y-1 flex-1">';
+                html += '    <div class="flex items-center justify-between">';
+                html += '      <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Racik Prompt & Gaya Visual</h4>';
+                html += '      <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Otomatisasi AI</span>';
+                html += '    </div>';
+                html += '    <p class="text-xs text-slate-500 dark:text-slate-400">Sistem akan memformulasikan kata kunci gaya, pencahayaan, tone naskah, dan struktur pesan terbaik sesuai standar industri.</p>';
+                html += '  </div>';
+                html += '</div>';
+
+                // Step 3
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start gap-4 opacity-90">';
+                html += '  <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center flex-shrink-0 text-base">3</div>';
+                html += '  <div class="space-y-1 flex-1">';
+                html += '    <div class="flex items-center justify-between">';
+                html += '      <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Ekspor Karya Siap Pakai</h4>';
+                html += '      <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Hasil Akhir</span>';
+                html += '    </div>';
+                html += '    <p class="text-xs text-slate-500 dark:text-slate-400">Dapatkan draf naskah, skenario adegan storyboard, atau panduan visual siap pakai untuk proyek Anda.</p>';
+                html += '  </div>';
+                html += '</div>';
+
+                html += '</div>';
+                html += '</div>';
+
+                return html;
+            },
+
+            renderSettingsPage: function() {
+                var hasKey = !!(BMS_USER_CONFIG.geminiApiKey && BMS_USER_CONFIG.geminiApiKey.length > 0);
+                var isUsingUserKey = BMS_USER_CONFIG.useUserGeminiApi && hasKey;
+                
+                var html = '';
+                html += '<div id="BMS_PAGE_SETTINGS" class="space-y-6 max-w-4xl">';
+                
+                // Header Block
+                html += '  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-2 shadow-sm">';
+                html += '    <div class="flex items-center gap-3">';
+                html += '      <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg font-bold">';
+                html += '        <i class="fa-solid fa-gear"></i>';
+                html += '      </div>';
+                html += '      <div>';
+                html += '        <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">Profil & Pengaturan AI</h1>';
+                html += '        <p class="text-xs text-slate-500 dark:text-slate-400">Kelola profil workspace dan konfigurasi kunci API Gemini pribadi Anda.</p>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '  </div>';
+
+                // User Profile Summary Card
+                html += '  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 shadow-sm">';
+                html += '    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">';
+                html += '      <i class="fa-solid fa-user text-blue-500"></i> Profil Workspace';
+                html += '    </h3>';
+                html += '    <div class="flex items-center gap-4 flex-wrap sm:flex-nowrap">';
+                html += '      <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-lg flex items-center justify-center flex-shrink-0 ring-4 ring-blue-500/10 shadow-md">';
+                html += '        BC';
+                html += '      </div>';
+                html += '      <div class="space-y-1 min-w-0 flex-1">';
+                html += '        <div class="flex items-center gap-2">';
+                html += '          <span class="font-bold text-sm text-slate-800 dark:text-slate-100">Kreator BMS Workspace</span>';
+                html += '          <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">Akun Aktif</span>';
+                html += '        </div>';
+                html += '        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">lokal@bms-creative.internal</p>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '  </div>';
+
+                // BMS:USER:GEMINI_KEY Target Marker
+                html += '  <!-- BMS:USER:GEMINI_KEY START -->';
+                html += '  <div id="BMS_USER_GEMINI_KEY" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5 shadow-sm">';
+                
+                // Section Title & Status Indicator
+                html += '    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">';
+                html += '      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">';
+                html += '        <i class="fa-solid fa-key text-amber-500"></i> Konfigurasi API Key Gemini';
+                html += '      </h3>';
+                if (hasKey) {
+                    html += '      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-1.5">';
+                    html += '        <i class="fa-solid fa-circle-check"></i> Key Tersimpan';
+                    html += '      </span>';
+                } else {
+                    html += '      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700/60 flex items-center gap-1.5">';
+                    html += '        <i class="fa-solid fa-circle-minus"></i> Belum Diatur';
+                    html += '      </span>';
+                }
+                html += '    </div>';
+
+                // Security / Quota Warning Banner
+                html += '    <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 flex items-start gap-3 text-xs text-amber-900 dark:text-amber-200">';
+                html += '      <i class="fa-solid fa-triangle-exclamation text-amber-500 text-sm mt-0.5 flex-shrink-0"></i>';
+                html += '      <div class="space-y-1">';
+                html += '        <div class="font-bold">Peringatan Keamanan & Kuota Pengguna</div>';
+                html += '        <p class="text-[11px] leading-relaxed opacity-90">API Key bersifat rahasia. Memasang API Key pribadi akan mengarahkan kuota dan tagihan (billing) langsung ke akun Google AI Studio Anda. Masukkan API Key hanya jika Anda memahami dan menyetujuinya.</p>';
+                html += '      </div>';
+                html += '    </div>';
+
+                // Input Controls Box
+                html += '    <div class="space-y-3">';
+                html += '      <label for="bms-gemini-key-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Masukkan Gemini API Key</label>';
+                html += '      <div class="relative flex items-center">';
+                html += '        <input type="password" id="bms-gemini-key-input" value="' + (BMS_USER_CONFIG.geminiApiKey || '') + '" placeholder="AIzaSy..." class="w-full pl-3 pr-24 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 font-mono text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all">';
+                html += '        <div class="absolute right-1.5 flex items-center gap-1">';
+                html += '          <button onclick="BMS.toggleApiKeyVisibility()" type="button" class="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded text-xs transition-colors" data-bms-tooltip="Tampilkan/Sembunyikan Key">';
+                html += '            <i id="bms-key-visibility-icon" class="fa-solid fa-eye"></i>';
+                html += '          </button>';
+                if (hasKey) {
+                    html += '          <button onclick="BMS.clearApiKey()" type="button" class="p-1.5 text-rose-500 hover:text-rose-700 rounded text-xs transition-colors" data-bms-tooltip="Hapus Key">';
+                    html += '            <i class="fa-solid fa-trash-can"></i>';
+                    html += '          </button>';
+                }
+                html += '        </div>';
+                html += '      </div>';
+                
+                // Prioritize Checkbox
+                html += '      <div class="flex items-center gap-2 pt-1">';
+                html += '        <input type="checkbox" id="bms-use-user-key-checkbox" ' + (BMS_USER_CONFIG.useUserGeminiApi ? 'checked' : '') + ' class="rounded text-blue-600 focus:ring-blue-500 dark:bg-slate-800 border-slate-300 dark:border-slate-700">';
+                html += '        <label for="bms-use-user-key-checkbox" class="text-xs text-slate-600 dark:text-slate-300 select-none cursor-pointer">Prioritaskan penggunaan API Key pribadi ini untuk layanan AI yang mendukung API</label>';
+                html += '      </div>';
+
+                // Action Buttons
+                html += '      <div class="pt-2 flex items-center justify-end gap-2">';
+                html += '        <button onclick="BMS.saveApiKey()" type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1.5">';
+                html += '          <i class="fa-solid fa-floppy-disk text-xs"></i> Simpan Konfigurasi';
+                html += '        </button>';
+                html += '      </div>';
+                html += '    </div>';
+
+                // Provider Status Display Area
+                html += '    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">';
+                html += '      <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Status Penyedia Layanan (Provider)</h4>';
+                
+                if (isUsingUserKey) {
+                    html += '      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 space-y-1 text-xs text-emerald-800 dark:text-emerald-200 font-medium">';
+                    html += '        <div class="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">';
+                    html += '          <i class="fa-solid fa-plug text-xs"></i> Dengan API Key';
+                    html += '        </div>';
+                    html += '        <p class="text-[11px] leading-relaxed opacity-90">BMS akan memprioritaskan Gemini milik pengguna untuk fitur AI yang mendukung API.</p>';
+                    html += '      </div>';
+                } else {
+                    html += '      <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 space-y-1 text-xs text-slate-700 dark:text-slate-300 font-medium">';
+                    html += '        <div class="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">';
+                    html += '          <i class="fa-solid fa-server text-xs text-blue-500"></i> Tanpa API Key';
+                    html += '        </div>';
+                    html += '        <p class="text-[11px] leading-relaxed opacity-90 text-slate-500 dark:text-slate-400">BMS akan menggunakan kemampuan Gemini yang tersedia dari environment/app.</p>';
+                    html += '      </div>';
+                }
+                html += '    </div>';
+
+                html += '  </div>';
+                html += '  <!-- BMS:USER:GEMINI_KEY END -->';
+
+                html += '</div>';
+
+                return html;
+            },
+
+            renderPlaceholderPage: function(info) {
+                var html = '';
+                
+                html += '<div id="' + info.id + '" class="space-y-6 max-w-4xl">';
+                
+                // Header Block
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 relative overflow-hidden shadow-sm">';
+                html += '  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">';
+                html += '    <div class="flex items-center gap-3">';
+                html += '      <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg font-bold">';
+                html += '        <i class="' + info.icon + '"></i>';
+                html += '      </div>';
+                html += '      <div>';
+                html += '        <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">' + info.title + '</h1>';
+                html += '        <span class="text-xs text-slate-400 font-mono">ID: ' + info.id + '</span>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50 flex items-center gap-1.5">';
+                html += '      <i class="fa-solid fa-clock-rotate-left text-xs"></i> Segera Hadir (v<span class="bms-version-target">' + APP_META.version + '</span> Foundation)';
+                html += '    </span>';
+                html += '  </div>';
+
+                // Description & Purpose Stack
+                html += '  <div class="space-y-3 pt-1">';
+                html += '    <div>';
+                html += '      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Deskripsi Modul</h3>';
+                html += '      <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">' + info.desc + '</p>';
+                html += '    </div>';
+                html += '    <div>';
+                html += '      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tujuan Penggunaan</h3>';
+                html += '      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Menyediakan antarmuka kerja khusus untuk mengolah data, membuat draf kreatif, serta menghasilkan rekomendasi hasil karya secara efisien dalam grup <strong class="text-slate-700 dark:text-slate-200">' + info.groupName + '</strong>.</p>';
+                html += '    </div>';
+                html += '  </div>';
+
+                // Input Preview Placeholder Form
+                html += '  <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">';
+                html += '    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pratinjau Antarmuka Input Kelak</h3>';
+                html += '    <div class="space-y-2 opacity-50 pointer-events-none">';
+                html += '      <input type="text" disabled placeholder="Masukkan topik atau parameter ide di sini..." class="w-full px-3 py-2 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-500">';
+                html += '      <div class="flex gap-2">';
+                html += '        <div class="h-8 flex-1 bg-slate-100 dark:bg-slate-800 rounded-lg"></div>';
+                html += '        <div class="h-8 w-24 bg-blue-600/50 rounded-lg"></div>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '  </div>';
+
+                html += '</div>';
+                html += '</div>';
+
+                return html;
+            },
+
+            /* BMS:APP:DEVELOPER START */
+            renderServiceRegistryStatusHtml: function() {
+                var currentAi = BMS_AI_SERVICE.getProviderInfo();
+                var html = '';
+                html += '  <div class="flex items-center justify-between font-mono text-blue-500 font-bold text-[11px] pb-2 border-b border-slate-200 dark:border-slate-700/60">';
+                html += '    <span>TARGET: BMS:AI:SERVICE</span>';
+                html += '    <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 text-[10px]">AI Resolver Active</span>';
+                html += '  </div>';
+                html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                html += '    <span>Active AI Provider ID:</span>';
+                html += '    <span class="font-mono font-bold text-amber-500 text-sm">' + currentAi.id + '</span>';
+                html += '  </div>';
+                html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                html += '    <span>Provider Name:</span>';
+                html += '    <span class="font-mono text-slate-800 dark:text-slate-200">' + currentAi.name + '</span>';
+                html += '  </div>';
+                html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                html += '    <span>Selection Logic:</span>';
+                html += '    <span class="font-mono text-slate-500 text-[11px]">' + currentAi.description + '</span>';
+                html += '  </div>';
+                html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                html += '    <span>BMS_USER_CONFIG.useUserGeminiApi:</span>';
+                html += '    <span class="font-mono ' + (BMS_USER_CONFIG.useUserGeminiApi ? 'text-emerald-500' : 'text-slate-400') + '">' + (BMS_USER_CONFIG.useUserGeminiApi ? 'true' : 'false') + '</span>';
+                html += '  </div>';
+                html += '  <div class="flex justify-between items-center py-2">';
+                html += '    <span>Gemini Key Status:</span>';
+                html += '    <span class="font-mono ' + (currentAi.isCustomKey ? 'text-emerald-500' : 'text-slate-400') + '">' + (currentAi.isCustomKey ? 'Custom Key Active' : 'Fallback to CANVAS_GEMINI') + '</span>';
+                html += '  </div>';
+                return html;
+            },
+
+            updateServiceRegistryStatus: function() {
+                var container = document.getElementById('BMS_AI_SERVICE_STATUS');
+                if (container) {
+                    container.innerHTML = this.renderServiceRegistryStatusHtml();
+                }
+            },
+
+            renderDeveloperPagePanel: function(info) {
+                var html = '';
+                
+                html += '<div id="' + info.id + '" class="space-y-6 max-w-4xl">';
+                
+                // Dev Header Banner
+                html += '<div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 text-white space-y-3 shadow-xl relative overflow-hidden">';
+                html += '  <div class="flex items-center justify-between relative z-10">';
+                html += '    <div class="flex items-center gap-3">';
+                html += '      <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center text-lg font-bold">';
+                html += '        <i class="' + info.icon + '"></i>';
+                html += '      </div>';
+                html += '      <div>';
+                html += '        <h1 class="text-xl font-bold tracking-tight text-white">' + info.title + '</h1>';
+                html += '        <span class="text-xs text-amber-400 font-mono">' + APP_META.name + ' Developer Workspace</span>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '    <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-semibold border border-amber-500/30">v<span class="bms-version-target">' + APP_META.version + '</span></span>';
+                html += '  </div>';
+                html += '  <p class="text-xs text-slate-300 relative z-10">' + info.desc + '</p>';
+                html += '  <i class="fa-solid fa-code-branch absolute -right-4 -bottom-4 text-8xl text-amber-500/5 pointer-events-none"></i>';
+                html += '</div>';
+
+                // Developer Panel Content based on ID
+                html += '<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">';
+                
+                if (info.id === 'BMS_PAGE_DEV_ARCH') {
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Peta Arsitektur Canvas</h3>';
+                    html += '<div class="font-mono text-xs bg-slate-950 text-slate-200 p-4 rounded-xl space-y-2 border border-slate-800 overflow-x-auto">';
+                    html += '  <div class="text-amber-400">// Stable Edit Markers Architecture</div>';
+                    html += '  <div>BMS:APP:STYLES     - Custom styling & tailwind parameters</div>';
+                    html += '  <div>BMS:APP:META       - Centralized APP_META metadata target</div>';
+                    html += '  <div>BMS:APP:BRAND      - Dynamic logo & branding anchor</div>';
+                    html += '  <div>BMS:APP:SHELL      - Header & layout sidebar application</div>';
+                    html += '  <div>BMS:APP:NAVIGATION - Dynamic registry list renderer</div>';
+                    html += '  <div>BMS:APP:PAGES       - Centralized target content viewport</div>';
+                    html += '  <div>BMS:APP:DEVELOPER   - Dynamic dev workspace panel location</div>';
+                    html += '  <div>BMS_VERSION        - Controlled application version target</div>';
+                    html += '  <div>BMS:USER:CONFIG    - Centralized user configuration object</div>';
+                    html += '  <div>BMS:USER:GEMINI_KEY - User Gemini API Key settings panel</div>';
+                    html += '  <div>BMS:AI:SERVICE     - Centralized AI provider resolver</div>';
+                    html += '  <div>BMS:APP:STATE       - Minimal central runtime state</div>';
+                    html += '  <div>BMS:APP:SCRIPT      - Navigation controller & engine logic</div>';
+                    html += '</div>';
+                } else if (info.id === 'BMS_PAGE_DEV_PAGES') {
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Registry Page Rute Terdaftar</h3>';
+                } else if (info.id === 'BMS_PAGE_DEV_SERVICES') {
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pusat Layanan & AI Provider Resolver</h3>';
+                    html += '<div id="BMS_AI_SERVICE_STATUS" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">';
+                    html += this.renderServiceRegistryStatusHtml();
+                    html += '</div>';
+                } else if (info.id === 'BMS_PAGE_DEV_VERSION') {
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Versi Terpusat (APP_META.version)</h3>';
+                    html += '<div id="BMS_VERSION" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">';
+                    html += '  <div class="flex items-center justify-between font-mono text-amber-500 dark:text-amber-400 font-bold text-[11px] pb-2 border-b border-slate-200 dark:border-slate-700/60">';
+                    html += '    <span>TARGET ID: BMS_VERSION</span>';
+                    html += '    <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 text-[10px]">Controlled Version Source</span>';
+                    html += '  </div>';
+                    html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                    html += '    <span>Dynamic APP_META.version:</span>';
+                    html += '    <span class="font-mono font-bold text-blue-500 text-sm bms-version-target">' + APP_META.version + '</span>';
+                    html += '  </div>';
+                    html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                    html += '    <span>Sumber Data Tunggal (Single Source):</span>';
+                    html += '    <span class="font-mono text-slate-800 dark:text-slate-200">APP_META.version</span>';
+                    html += '  </div>';
+                    html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                    html += '    <span>Nama Aplikasi:</span>';
+                    html += '    <span class="font-mono text-slate-800 dark:text-slate-200 bms-meta-name-target">' + APP_META.name + '</span>';
+                    html += '  </div>';
+                    html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                    html += '    <span>Tagline Aplikasi:</span>';
+                    html += '    <span class="font-mono text-slate-500 bms-meta-tagline-target">' + APP_META.tagline + '</span>';
+                    html += '  </div>';
+                    html += '  <div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">';
+                    html += '    <span>Kesiapan Login Screen:</span>';
+                    html += '    <span class="font-mono text-emerald-500">Siap mengkonsumsi APP_META.version tanpa duplikasi manual</span>';
+                    html += '  </div>';
+                    html += '</div>';
+                } else if (info.id === 'BMS_PAGE_DEV_TEST') {
+                    var activeAi = BMS_AI_SERVICE.getProviderInfo();
+                    html += '<div id="BMS_PAGE_DEV_TEST" class="space-y-6">';
+                    html += '  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">';
+                    html += '    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Laboratorium Pengujian AI Service</h3>';
+                    html += '    <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 font-bold">' + activeAi.name + '</span>';
+                    html += '  </div>';
+
+                    // Section 1: Text Generation Test
+                    html += '  <div class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-xl p-4 space-y-3">';
+                    html += '    <div class="flex items-center justify-between">';
+                    html += '      <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-align-left text-blue-500"></i> Pengujian Teks (generateText)</h4>';
+                    html += '      <span class="text-[10px] font-mono text-slate-400">Provider: <strong class="text-amber-500">' + activeAi.id + '</strong></span>';
+                    html += '    </div>';
+                    html += '    <textarea id="dev-test-text-prompt" rows="2" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 transition-all placeholder-slate-400" placeholder="Masukkan prompt teks pengujian...">Berikan 3 ide nama produk kopi kekinian yang unik dan singkat.</textarea>';
+                    html += '    <div class="flex items-center justify-between gap-2">';
+                    html += '      <span class="text-[11px] text-slate-400">Memanggil BMS_AI_SERVICE.generateText()</span>';
+                    html += '      <button id="dev-test-text-btn" onclick="BMS.runDevTextTest()" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1.5">';
+                    html += '        <i class="fa-solid fa-paper-plane text-[10px]"></i> Generate Text';
+                    html += '      </button>';
+                    html += '    </div>';
+                    html += '    <div id="dev-test-text-result" class="min-h-[40px] pt-1"></div>';
+                    html += '  </div>';
+
+                    // Section 2: Image Generation Test
+                    html += '  <div class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-xl p-4 space-y-3">';
+                    html += '    <div class="flex items-center justify-between">';
+                    html += '      <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-image text-purple-500"></i> Pengujian Gambar (generateImage)</h4>';
+                    html += '      <span class="text-[10px] font-mono text-slate-400">Provider: <strong class="text-amber-500">' + activeAi.id + '</strong></span>';
+                    html += '    </div>';
+                    html += '    <textarea id="dev-test-image-prompt" rows="2" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-purple-500 transition-all placeholder-slate-400" placeholder="Masukkan prompt gambar pengujian...">Futuristic coffee cup on a neon dark table, studio light, highly detailed 8k photography</textarea>';
+                    html += '    <div class="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">';
+                    html += '      <div class="flex items-center gap-2">';
+                    html += '        <label for="dev-test-image-aspect" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Rasio:</label>';
+                    html += '        <select id="dev-test-image-aspect" class="px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 font-mono">';
+                    html += '          <option value="1:1">1:1 (Square)</option>';
+                    html += '          <option value="16:9">16:9 (Landscape)</option>';
+                    html += '          <option value="9:16">9:16 (Portrait)</option>';
+                    html += '        </select>';
+                    html += '      </div>';
+                    html += '      <button id="dev-test-image-btn" onclick="BMS.runDevImageTest()" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1.5">';
+                    html += '        <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i> Generate Image';
+                    html += '      </button>';
+                    html += '    </div>';
+                    html += '    <div id="dev-test-image-result" class="min-h-[40px] pt-1"></div>';
+                    html += '  </div>';
+
+                    html += '</div>';
+                } else {
+                    html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Modul Pengembang</h3>';
+                    html += '<p class="text-xs text-slate-500 dark:text-slate-400">Panel ini telah disiapkan sebagai penampung lokasi pengujian teknis (' + info.title + ').</p>';
+                    html += '<div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg text-xs font-mono text-slate-400">Status: Placeholder Registered (Ready for future logic injection)</div>';
+                }
+
+                html += '</div>';
+                html += '</div>';
+
+                return html;
+            },
+            /* BMS:APP:DEVELOPER END */
+
+            // API KEY MANAGERS
+            toggleApiKeyVisibility: function() {
+                var input = document.getElementById('bms-gemini-key-input');
+                var icon = document.getElementById('bms-key-visibility-icon');
+                if (!input || !icon) return;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fa-solid fa-eye-slash text-slate-400';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fa-solid fa-eye text-slate-400';
+                }
+            },
+
+            saveApiKey: function() {
+                var input = document.getElementById('bms-gemini-key-input');
+                var checkbox = document.getElementById('bms-use-user-key-checkbox');
+                if (!input) return;
+                var val = input.value.trim();
+                BMS_USER_CONFIG.geminiApiKey = val;
+                BMS_USER_CONFIG.useUserGeminiApi = checkbox ? checkbox.checked : (val.length > 0);
+                this.updateServiceRegistryStatus();
+                this.navigateTo('BMS_PAGE_SETTINGS');
+            },
+
+            clearApiKey: function() {
+                BMS_USER_CONFIG.geminiApiKey = '';
+                BMS_USER_CONFIG.useUserGeminiApi = false;
+                this.updateServiceRegistryStatus();
+                this.navigateTo('BMS_PAGE_SETTINGS');
+            },
+
+            // DEV AI SERVICE TEST LAB RUNNERS
+            runDevTextTest: function() {
+                var promptEl = document.getElementById('dev-test-text-prompt');
+                var resultEl = document.getElementById('dev-test-text-result');
+                var btnEl = document.getElementById('dev-test-text-btn');
+                if (!promptEl || !resultEl) return;
+
+                var promptText = promptEl.value.trim();
+                if (!promptText) {
+                    resultEl.innerHTML = '<span class="text-rose-500 font-semibold text-xs">Harap masukkan prompt teks terlebih dahulu.</span>';
+                    return;
+                }
+
+                if (btnEl) btnEl.disabled = true;
+                resultEl.innerHTML = '<div class="flex items-center gap-2 text-blue-500 text-xs py-2"><i class="fa-solid fa-spinner fa-spin"></i><span>Memproses permintaan teks via BMS_AI_SERVICE...</span></div>';
+
+                BMS_AI_SERVICE.generateText({ prompt: promptText })
+                    .then(function(res) {
+                        if (btnEl) btnEl.disabled = false;
+                        var isError = res.status === 'error';
+                        var html = '';
+                        html += '<div class="space-y-2 pt-1">';
+                        if (res.warning) {
+                            html += '  <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs flex items-center gap-2 font-medium">';
+                            html += '    <i class="fa-solid fa-triangle-exclamation"></i>';
+                            html += '    <span>' + res.warning + '</span>';
+                            html += '  </div>';
+                        }
+                        html += '  <div class="flex items-center justify-between text-[11px] font-mono border-b border-slate-200 dark:border-slate-800 pb-1">';
+                        html += '    <span class="' + (isError ? 'text-rose-500' : 'text-emerald-500') + ' font-bold">Status: ' + (res.status || 'success') + '</span>';
+                        html += '    <span class="text-slate-400">Provider: <strong class="text-amber-500">' + (res.providerLabel || res.provider || 'N/A') + '</strong></span>';
+                        html += '  </div>';
+                        html += '  <div class="whitespace-pre-wrap font-sans text-slate-800 dark:text-slate-200 text-xs bg-white dark:bg-slate-950 p-3 rounded-lg border border-slate-200 dark:border-slate-800 leading-relaxed">' + (res.content || res.error || 'Kosong') + '</div>';
+                        html += '</div>';
+                        resultEl.innerHTML = html;
+                    })
+                    .catch(function(err) {
+                        if (btnEl) btnEl.disabled = false;
+                        resultEl.innerHTML = '<div class="text-rose-500 text-xs font-semibold py-1">Error: ' + (err.message || err) + '</div>';
+                    });
+            },
+
+            runDevImageTest: function() {
+                var promptEl = document.getElementById('dev-test-image-prompt');
+                var aspectEl = document.getElementById('dev-test-image-aspect');
+                var resultEl = document.getElementById('dev-test-image-result');
+                var btnEl = document.getElementById('dev-test-image-btn');
+                if (!promptEl || !resultEl) return;
+
+                var promptText = promptEl.value.trim();
+                var aspectVal = aspectEl ? aspectEl.value : '1:1';
+
+                if (!promptText) {
+                    resultEl.innerHTML = '<span class="text-rose-500 font-semibold text-xs">Harap masukkan prompt gambar terlebih dahulu.</span>';
+                    return;
+                }
+
+                if (btnEl) btnEl.disabled = true;
+                resultEl.innerHTML = '<div class="flex items-center gap-2 text-purple-500 text-xs py-2"><i class="fa-solid fa-spinner fa-spin"></i><span>Membuat gambar via BMS_AI_SERVICE (' + aspectVal + ')...</span></div>';
+
+                BMS_AI_SERVICE.generateImage({ prompt: promptText, aspectRatio: aspectVal })
+                    .then(function(res) {
+                        if (btnEl) btnEl.disabled = false;
+                        var isError = res.status === 'error';
+                        var html = '';
+                        html += '<div class="space-y-3 pt-1">';
+                        if (res.warning) {
+                            html += '  <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs flex items-center gap-2 font-medium">';
+                            html += '    <i class="fa-solid fa-triangle-exclamation"></i>';
+                            html += '    <span>' + res.warning + '</span>';
+                            html += '  </div>';
+                        }
+                        html += '  <div class="flex items-center justify-between text-[11px] font-mono border-b border-slate-200 dark:border-slate-800 pb-1">';
+                        html += '    <span class="' + (isError ? 'text-rose-500' : 'text-emerald-500') + ' font-bold">Status: ' + (res.status || 'success') + '</span>';
+                        html += '    <span class="text-slate-400">Provider: <strong class="text-amber-500">' + (res.providerLabel || res.provider || 'N/A') + '</strong> | Aspect: ' + (aspectVal) + '</span>';
+                        html += '  </div>';
+                        if (res.imageUrl) {
+                            html += '  <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex flex-col items-center justify-center p-2 max-h-96">';
+                            html += '    <span class="absolute top-3 right-3 text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-900/80 text-amber-400 border border-slate-700 z-10">' + (res.providerLabel || res.provider) + '</span>';
+                            html += '    <img src="' + res.imageUrl + '" alt="Hasil Pengujian Gambar" class="max-h-80 max-w-full object-contain rounded-lg shadow-md" onerror="this.onerror=null; this.src=\'https://placehold.co/600x400/334155/94a3b8?text=Gagal+Memuat+Gambar\';">';
+                            html += '  </div>';
+                        }
+                        if (res.error) {
+                            html += '  <div class="text-rose-500 text-xs font-semibold p-2 bg-rose-50 dark:bg-rose-950/40 rounded border border-rose-200 dark:border-rose-900/40">' + res.error + '</div>';
+                        }
+                        html += '</div>';
+                        resultEl.innerHTML = html;
+                    })
+                    .catch(function(err) {
+                        if (btnEl) btnEl.disabled = false;
+                        resultEl.innerHTML = '<div class="text-rose-500 text-xs font-semibold py-1">Error: ' + (err.message || err) + '</div>';
+                    });
+            },
+
+            // SEARCH ENGINE FEATURE
+            handleGlobalSearch: function(e) {
+                var query = e.target.value.toLowerCase().trim();
+                BMS_STATE.searchQuery = query;
+
+                if (!query) return;
+
+                // Match first registered page title or description
+                for (var g = 0; g < BMS_PAGE_REGISTRY.length; g++) {
+                    var group = BMS_PAGE_REGISTRY[g];
+                    for (var i = 0; i < group.items.length; i++) {
+                        var item = group.items[i];
+                        if (item.title.toLowerCase().indexOf(query) !== -1 || item.desc.toLowerCase().indexOf(query) !== -1) {
+                            if (e.key === 'Enter') {
+                                this.navigateTo(item.id);
+                                e.target.value = '';
+                            }
+                            return;
+                        }
+                    }
+                }
+            },
+
+            // SIDEBAR EXPAND/COLLAPSE TOGGLES
+            toggleSidebarPin: function() {
+                var sidebar = document.getElementById('bms-sidebar');
+                if (!sidebar) return;
+
+                BMS_STATE.isSidebarPinned = !BMS_STATE.isSidebarPinned;
+                if (BMS_STATE.isSidebarPinned) {
+                    sidebar.classList.remove('w-16', 'hover:w-64');
+                    sidebar.classList.add('w-64');
+                } else {
+                    sidebar.classList.remove('w-64');
+                    sidebar.classList.add('w-16', 'hover:w-64');
+                }
+            },
+
+            toggleSidebarMobile: function() {
+                var sidebar = document.getElementById('bms-sidebar');
+                if (!sidebar) return;
+                sidebar.classList.toggle('hidden');
+            },
+
+            // THEME ENGINE (Light & Dark)
+            toggleTheme: function() {
+                var newTheme = (BMS_STATE.theme === 'dark') ? 'light' : 'dark';
+                this.applyTheme(newTheme);
+            },
+
+            applyTheme: function(theme) {
+                BMS_STATE.theme = theme;
+                var htmlEl = document.documentElement;
+                var icon = document.getElementById('theme-toggle-icon');
+
+                if (theme === 'dark') {
+                    htmlEl.classList.add('dark');
+                    if (icon) icon.className = 'fa-solid fa-sun text-amber-400 text-sm';
+                } else {
+                    htmlEl.classList.remove('dark');
+                    if (icon) icon.className = 'fa-solid fa-moon text-slate-600 text-sm';
+                }
+            },
+
+            // TOOLTIP CONTROLLER
+            setupTooltipEngine: function() {
+                var tooltip = document.getElementById('bms-tooltip');
+                var tooltipText = document.getElementById('bms-tooltip-text');
+
+                document.addEventListener('mouseover', function(e) {
+                    var target = e.target.closest('[data-bms-tooltip]');
+                    if (target) {
+                        var text = target.getAttribute('data-bms-tooltip');
+                        if (text && tooltipText && tooltip) {
+                            tooltipText.innerText = text;
+                            tooltip.style.opacity = '1';
+                        }
+                    }
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (tooltip && tooltip.style.opacity === '1') {
+                        var x = e.clientX + 12;
+                        var y = e.clientY + 12;
+
+                        // Viewport bounds check
+                        var rect = tooltip.getBoundingClientRect();
+                        if (x + rect.width > window.innerWidth - 10) {
+                            x = e.clientX - rect.width - 8;
+                        }
+                        if (y + rect.height > window.innerHeight - 10) {
+                            y = e.clientY - rect.height - 8;
+                        }
+
+                        tooltip.style.left = x + 'px';
+                        tooltip.style.top = y + 'px';
+                    }
+                });
+
+                document.addEventListener('mouseout', function(e) {
+                    var target = e.target.closest('[data-bms-tooltip]');
+                    if (target && tooltip) {
+                        tooltip.style.opacity = '0';
+                    }
+                });
+            }
+        };
+
+        // Keyboard Shortcut Listener (Ctrl+K focus search)
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                var searchInput = document.getElementById('global-search-input');
+                if (searchInput) searchInput.focus();
+            }
+        });
+
+        // Initialize application on DOM Window load
+        window.onload = function() {
+            BMS.init();
+        };
+    </script>
+    <!-- BMS:APP:SCRIPT END -->
+</body>
+</html>
