@@ -1291,6 +1291,48 @@
                     html += '<div id="BMS_AI_SERVICE_STATUS" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">';
                     html += this.renderServiceRegistryStatusHtml();
                     html += '</div>';
+                } else if (info.id === 'BMS_PAGE_DEV_COMPONENTS') {
+                    html += '<div id="BMS_PAGE_DEV_COMPONENTS" class="space-y-6">';
+                    html += '  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">';
+                    html += '    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Laboratorium Komponen UI</h3>';
+                    html += '    <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 font-bold">Component Lab</span>';
+                    html += '  </div>';
+
+                    // Text Input Primitive Component
+                    html += '  <div class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-xl p-4 space-y-3">';
+                    html += '    <div class="flex items-center justify-between">';
+                    html += '      <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-font text-blue-500"></i> Text Input Primitive</h4>';
+                    html += '      <span class="text-[10px] font-mono text-slate-400">Reusable • Isolated • Minimal</span>';
+                    html += '    </div>';
+                    html += '    <p class="text-xs text-slate-500 dark:text-slate-400">Komponen input teks minimal yang dapat digunakan kembali untuk fitur berikutnya.</p>';
+                    
+                    // Component Demo
+                    html += '    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">';
+                    html += '      <div class="space-y-1">';
+                    html += '        <label class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Default State</label>';
+                    html += '        <input type="text" class="bms-text-input-primitive w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-400" placeholder="Ketik sesuatu...">';
+                    html += '      </div>';
+                    html += '      <div class="space-y-1">';
+                    html += '        <label class="text-[11px] font-medium text-slate-600 dark:text-slate-300">With Icon</label>';
+                    html += '        <div class="relative">';
+                    html += '          <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>';
+                    html += '          <input type="text" class="bms-text-input-primitive w-full pl-9 pr-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-400" placeholder="Cari...">';
+                    html += '        </div>';
+                    html += '      </div>';
+                    html += '    </div>';
+                    
+                    // Component Code Preview
+                    html += '    <div class="pt-2">';
+                    html += '      <button onclick="BMS.toggleComponentCode(\'text-input-code\')" class="text-[11px] text-blue-500 hover:text-blue-600 font-medium flex items-center gap-1">';
+                    html += '        <i class="fa-solid fa-code"></i> Lihat Kode Komponen';
+                    html += '      </button>';
+                    html += '      <div id="text-input-code" class="hidden mt-2 p-3 bg-slate-950 rounded-lg border border-slate-800 overflow-x-auto">';
+                    html += '        <pre class="text-[10px] font-mono text-slate-300"><code>&lt;!-- BMS Text Input Primitive --&gt;\n&lt;input type="text" \n       class="bms-text-input-primitive w-full px-3 py-2 text-xs \n              bg-white dark:bg-slate-900 \n              border border-slate-200 dark:border-slate-700 \n              rounded-lg text-slate-800 dark:text-slate-100 \n              focus:outline-none focus:border-blue-500 \n              focus:ring-1 focus:ring-blue-500 \n              transition-all placeholder-slate-400" \n       placeholder="Ketik sesuatu..." /&gt;</code></pre>';
+                    html += '      </div>';
+                    html += '    </div>';
+                    html += '  </div>';
+
+                    html += '</div>';
                 } else if (info.id === 'BMS_PAGE_DEV_VERSION') {
                     html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Informasi Versi Terpusat (APP_META.version)</h3>';
                     html += '<div id="BMS_VERSION" class="space-y-3 text-xs text-slate-600 dark:text-slate-300 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">';
@@ -1366,6 +1408,27 @@
                     html += '    <div id="dev-test-image-result" class="min-h-[40px] pt-1"></div>';
                     html += '  </div>';
 
+                    // Section 3: Text Input Primitive Test
+                    html += '  <div class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-xl p-4 space-y-3">';
+                    html += '    <div class="flex items-center justify-between">';
+                    html += '      <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i class="fa-solid fa-keyboard text-emerald-500"></i> Pengujian Text Input Primitive</h4>';
+                    html += '      <span class="text-[10px] font-mono text-slate-400">Component: bms-text-input-primitive</span>';
+                    html += '    </div>';
+                    html += '    <p class="text-xs text-slate-500 dark:text-slate-400">Uji komponen input teks yang baru ditambahkan di Component Lab.</p>';
+                    html += '    <div class="space-y-2 pt-2">';
+                    html += '      <input type="text" id="test-lab-text-input" class="bms-text-input-primitive w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder-slate-400" placeholder="Ketik untuk menguji responsivitas komponen...">';
+                    html += '      <div class="flex items-center justify-between gap-2">';
+                    html += '        <span class="text-[11px] text-slate-400">Live Value:</span>';
+                    html += '        <button onclick="BMS.runTextInputTest()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1.5">';
+                    html += '          <i class="fa-solid fa-circle-check text-[10px]"></i> Validasi Input';
+                    html += '        </button>';
+                    html += '      </div>';
+                    html += '      <div id="test-lab-text-result" class="min-h-[30px] pt-1 p-2 bg-slate-100 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700">';
+                    html += '        <span class="text-[11px] text-slate-400 italic">Belum ada input...</span>';
+                    html += '      </div>';
+                    html += '    </div>';
+                    html += '  </div>';
+
                     html += '</div>';
                 } else {
                     html += '<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Modul Pengembang</h3>';
@@ -1379,6 +1442,13 @@
                 return html;
             },
             /* BMS:APP:DEVELOPER END */
+
+            // COMPONENT LAB HELPERS
+            toggleComponentCode: function(codeId) {
+                var el = document.getElementById(codeId);
+                if (!el) return;
+                el.classList.toggle('hidden');
+            },
 
             // API KEY MANAGERS
             toggleApiKeyVisibility: function() {
@@ -1504,6 +1574,36 @@
                         if (btnEl) btnEl.disabled = false;
                         resultEl.innerHTML = '<div class="text-rose-500 text-xs font-semibold py-1">Error: ' + (err.message || err) + '</div>';
                     });
+            },
+
+            // TEXT INPUT PRIMITIVE TEST RUNNER
+            runTextInputTest: function() {
+                var inputEl = document.getElementById('test-lab-text-input');
+                var resultEl = document.getElementById('test-lab-text-result');
+                if (!inputEl || !resultEl) return;
+
+                var value = inputEl.value.trim();
+                var html = '';
+                
+                if (!value) {
+                    html = '<span class="text-[11px] text-amber-500 font-medium">Input kosong. Silakan ketik sesuatu untuk menguji komponen.</span>';
+                } else {
+                    html = '<div class="space-y-1">';
+                    html += '  <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">';
+                    html += '    <span>Panjang:</span>';
+                    html += '    <strong class="text-emerald-500">' + value.length + ' karakter</strong>';
+                    html += '  </div>';
+                    html += '  <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">';
+                    html += '    <span>Status:</span>';
+                    html += '    <strong class="text-emerald-500">Valid</strong>';
+                    html += '  </div>';
+                    html += '  <div class="pt-1 text-xs text-slate-700 dark:text-slate-200 font-medium break-all">';
+                    html += '    "' + value.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"';
+                    html += '  </div>';
+                    html += '</div>';
+                }
+                
+                resultEl.innerHTML = html;
             },
 
             // SEARCH ENGINE FEATURE
